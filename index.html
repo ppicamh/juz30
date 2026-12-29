@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="id" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#047857" />
+  <title>Arti Juz 30 - Belajar Per Kata</title>
+  <link rel="manifest" href="./manifest.json" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            arab: ['"Amiri"', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    .arab-text {
+      font-family: 'Amiri', serif;
+      line-height: 2.2;
+    }
+    * { -webkit-tap-highlight-color: transparent; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-900 dark:text-slate-100 min-h-screen transition-colors duration-200">
+
+  <!-- Container Utama -->
+  <div class="max-w-md mx-auto min-h-screen flex flex-col bg-white dark:bg-slate-900 shadow-sm">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-20 bg-emerald-700 dark:bg-emerald-900 text-white px-4 py-3 flex items-center justify-between shadow">
+      <div class="flex items-center gap-2">
+        <button id="btn-back" class="hidden p-1.5 -ml-1.5 rounded-lg hover:bg-emerald-600/50" aria-label="Kembali">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+        </button>
+        <div>
+          <h1 id="header-title" class="font-bold text-lg leading-tight">Arti Juz 30</h1>
+          <p id="header-subtitle" class="text-xs text-emerald-100">Belajar Per Kata & Muroja'ah</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5">
+        <button id="btn-font-down" class="hidden px-2 py-1 text-xs font-bold bg-emerald-600/60 hover:bg-emerald-600 rounded" title="Perkecil huruf Arab">A-</button>
+        <button id="btn-font-up" class="hidden px-2 py-1 text-xs font-bold bg-emerald-600/60 hover:bg-emerald-600 rounded" title="Perbesar huruf Arab">A+</button>
+        <button id="btn-theme" class="p-2 rounded-lg hover:bg-emerald-600/50" aria-label="Ganti Tema">
+          <span id="theme-icon">🌙</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- VIEW 1: DAFTAR SURAH -->
+    <main id="view-home" class="flex-1 p-4 space-y-4">
+      <!-- Kartu Progres -->
+      <div class="bg-emerald-50 dark:bg-slate-800 border border-emerald-200 dark:border-slate-700 rounded-2xl p-4">
+        <div class="flex justify-between items-center mb-2">
+          <span class="text-sm font-semibold text-emerald-900 dark:text-emerald-300">Progres Penguasaan</span>
+          <span id="progress-text" class="text-xs font-bold text-emerald-700 dark:text-emerald-400">0 / 0 Surah</span>
+        </div>
+        <div class="w-full bg-emerald-200/70 dark:bg-slate-700 h-2.5 rounded-full overflow-hidden">
+          <div id="progress-bar" class="bg-emerald-600 h-2.5 rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Baris Judul & Tombol Urutan -->
+      <div class="flex items-center justify-between pt-1">
+        <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Daftar Surah</h2>
+        <button id="btn-sort-surah" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-emerald-700 dark:text-emerald-400 border border-slate-200 dark:border-slate-700 hover:border-emerald-500 transition">
+          ⇅ An-Nas → Atas
+        </button>
+      </div>
+
+      <!-- List Surah -->
+      <div id="surah-list" class="space-y-2.5"></div>
+    </main>
+
+    <!-- VIEW 2: DETAIL SURAH -->
+    <main id="view-detail" class="hidden flex-1 p-4 space-y-4 pb-24">
+      <!-- Tema Surah -->
+      <div class="bg-amber-50 dark:bg-slate-800 border border-amber-200 dark:border-slate-700 rounded-xl p-3.5 text-sm">
+        <p class="font-semibold text-amber-800 dark:text-amber-300 mb-1">Tema Utama</p>
+        <p id="surah-tema" class="text-slate-700 dark:text-slate-300 leading-relaxed"></p>
+      </div>
+
+      <!-- Kontrol Belajar -->
+      <div class="flex flex-wrap gap-2">
+        <button id="btn-toggle-arti" class="flex-1 py-2 px-3 rounded-xl text-xs font-semibold border border-emerald-600 text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-slate-800">
+          👁️ Sembunyikan Arti Kata
+        </button>
+        <button id="btn-start-quiz" class="py-2 px-4 rounded-xl text-xs font-semibold bg-emerald-600 text-white hover:bg-emerald-700">
+          🎯 Kuis Surah
+        </button>
+      </div>
+
+      <!-- Daftar Ayat -->
+      <div id="ayat-list" class="space-y-4"></div>
+
+      <!-- Tombol Tandai Paham -->
+      <div class="pt-2">
+        <button id="btn-toggle-mastered" class="w-full py-3 rounded-xl font-bold text-sm transition-colors"></button>
+      </div>
+    </main>
+
+    <!-- VIEW 3: KUIS TEBAK KATA -->
+    <main id="view-quiz" class="hidden flex-1 p-4 flex flex-col justify-between">
+      <div class="space-y-5">
+        <div class="flex justify-between items-center text-xs font-semibold text-slate-500 dark:text-slate-400">
+          <span id="quiz-counter">Soal 1 / 5</span>
+          <span id="quiz-score">Skor: 0</span>
+        </div>
+
+        <div class="bg-emerald-50 dark:bg-slate-800 border border-emerald-200 dark:border-slate-700 rounded-2xl p-6 text-center">
+          <p class="text-xs text-slate-500 dark:text-slate-400 mb-2">Apa arti kata berikut?</p>
+          <p id="quiz-word" class="arab-text text-4xl font-bold text-emerald-800 dark:text-emerald-300" dir="rtl"></p>
+        </div>
+
+        <div id="quiz-options" class="space-y-2.5"></div>
+        <p id="quiz-feedback" class="text-center text-sm font-semibold min-h-[1.5rem]"></p>
+      </div>
+
+      <button id="btn-quiz-next" class="hidden w-full py-3 mt-4 rounded-xl bg-emerald-600 text-white font-bold text-sm">
+        Lanjut Soal Berikutnya →
+      </button>
+    </main>
+  </div>
+
+  <!-- MODAL / BOTTOM SHEET DETAIL KATA -->
+  <div id="word-modal" class="hidden fixed inset-0 z-50 bg-black/50 flex items-end justify-center">
+    <div class="bg-white dark:bg-slate-800 w-full max-w-md rounded-t-2xl p-5 space-y-4 shadow-xl">
+      <div class="flex justify-between items-start">
+        <div>
+          <p id="modal-arab" class="arab-text text-3xl font-bold text-emerald-700 dark:text-emerald-300" dir="rtl"></p>
+          <p id="modal-id" class="text-lg font-bold text-slate-800 dark:text-white mt-1"></p>
+        </div>
+        <button id="btn-close-modal" class="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-700 text-slate-500 dark:text-slate-300">✕</button>
+      </div>
+      <div class="grid grid-cols-2 gap-2 text-xs">
+        <div class="bg-slate-50 dark:bg-slate-700/60 p-3 rounded-xl">
+          <p class="text-slate-400 mb-0.5">Jenis Kata</p>
+          <p id="modal-jenis" class="font-semibold text-slate-700 dark:text-slate-200"></p>
+        </div>
+        <div class="bg-slate-50 dark:bg-slate-700/60 p-3 rounded-xl">
+          <p class="text-slate-400 mb-0.5">Akar Kata</p>
+          <p id="modal-akar" class="font-semibold text-slate-700 dark:text-slate-200 font-arab text-base" dir="rtl"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Load Data & Logic -->
+  <script src="./data/surah-data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

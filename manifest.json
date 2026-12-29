@@ -1,0 +1,19 @@
+{
+  "name": "Juz 30 - Belajar Arti Per Kata",
+  "short_name": "Arti Juz 30",
+  "description": "Aplikasi belajar arti per kata Juz 30 secara interaktif dan offline.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#047857",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/4358/4358667.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
